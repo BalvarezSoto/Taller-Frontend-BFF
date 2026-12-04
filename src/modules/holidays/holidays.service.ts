@@ -18,22 +18,15 @@ export class HolidaysService {
   constructor(private readonly httpService: HttpService) {}
 
   async getHolidays(simulateFallback = false): Promise<HolidaysEnvelopeClientDto> {
-    if (simulateFallback) {
-      this.logger.warn(
-        'Modo de simulación de fallback activado explícitamente por parámetro.',
-      );
-      return HolidaysMapper.toClientEnvelope(this.buildFallbackRawData(), {
-        isFallback: true,
-        message:
-          'Modo resiliencia activo (simulación): mostrando catálogo local de respaldo estructurado.',
-      });
-    }
+    const targetUrl = simulateFallback
+      ? 'http://127.0.0.1:59999/unavailable-external-api'
+      : this.externalUrl;
 
     try {
       const response = await firstValueFrom(
         this.httpService.get<
           BoostrHolidaysResponseApiDto | BoostrHolidayItemApiDto[]
-        >(this.externalUrl, {
+        >(targetUrl, {
           headers: {
             Accept: 'application/json',
             'User-Agent': 'TallerFrontend-BFF-NestJS/1.0',
@@ -60,7 +53,7 @@ export class HolidaysService {
       const reason =
         error instanceof Error ? error.message : 'Error desconocido de red';
       this.logger.error(
-        `Fallo al consultar API externa (${this.externalUrl}): ${reason}. Entregando respuesta degradada (fallback).`,
+        `Fallo al consultar API externa (${targetUrl}): ${reason}. Entregando respuesta degradada (fallback).`,
       );
 
       return HolidaysMapper.toClientEnvelope(this.buildFallbackRawData(), {
