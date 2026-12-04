@@ -59,7 +59,7 @@ export class HolidaysMapper {
         longWeekendNote: 'Fin de semana largo (Lunes)',
       };
     }
-    if (dayNumber === 6) {
+    if (dayNumber === 5) {
       return {
         isLongWeekend: true,
         longWeekendNote: 'Fin de semana largo (Viernes)',

@@ -64,7 +64,7 @@ export class HolidaysService {
       );
 
       return HolidaysMapper.toClientEnvelope(this.buildFallbackRawData(), {
-        isFallback: false,
+        isFallback: true,
         message:
           'La API externa no respondió a tiempo o presentó un error. Se muestran datos locales de respaldo (Fallback BFF).',
       });

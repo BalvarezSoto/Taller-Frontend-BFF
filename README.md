@@ -8,8 +8,8 @@ Servicio intermedio **Backend for Frontend (BFF)** desarrollado con **NestJS**, 
 
 | Nombre Completo | Rol USM | Correo Institucional |
 | :--- | :--- | :--- |
-| **Bastián Antonio Álvarez Soto** | `[REEMPLAZAR_ROL_USM]` | `[REEMPLAZAR_CORREO]@usm.cl` |
-| **Eduardo Alfonso Guerra Lobo** | `[REEMPLAZAR_ROL_USM]` | `[REEMPLAZAR_CORREO]@usm.cl` |
+| **Bastián Antonio Álvarez Soto** | `202329802-6` | `balvarez@usm.cl` |
+| **Eduardo Alfonso Guerra Lobos** | `202329849-2` | `eguerra@usm.cl` |
 
 ---
 

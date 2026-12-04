@@ -10,7 +10,7 @@ async function bootstrap() {
 
   const allowedOrigins = process.env.FRONTEND_ORIGIN
     ? process.env.FRONTEND_ORIGIN.split(',').map((o) => o.trim())
-    : ['http://localhost:3001'];
+    : ['http://localhost:5173', 'http://127.0.0.1:5173'];
 
   app.enableCors({
     origin: allowedOrigins,
